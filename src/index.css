@@ -3,26 +3,26 @@
 :root {
   --font-mono: 'IBM Plex Mono', monospace;
   --font-sans: 'IBM Plex Sans', sans-serif;
-  --bg: #f5f0ff;
-  --bg-surface: #ede8ff;
-  --bg-raised: #e4dcff;
-  --bg-input: #faf7ff;
-  --border: rgba(109,40,217,0.12);
-  --border-active: rgba(109,40,217,0.35);
-  --text: #1e1b4b;
-  --text-muted: #5b5280;
-  --text-dim: #9590b5;
-  --accent: #7c3aed;
-  --accent-dim: rgba(124,58,237,0.12);
-  --accent-border: rgba(124,58,237,0.35);
+  --bg: #faf7ff;
+  --bg-surface: #f0ebff;
+  --bg-raised: #e9e2ff;
+  --bg-input: #fdfbff;
+  --border: rgba(139,92,246,0.15);
+  --border-active: rgba(139,92,246,0.4);
+  --text: #2d2060;
+  --text-muted: #6d648f;
+  --text-dim: #a89fc0;
+  --accent: #8b5cf6;
+  --accent-dim: rgba(139,92,246,0.12);
+  --accent-border: rgba(139,92,246,0.4);
   --green: #059669;
   --green-dim: rgba(5,150,105,0.1);
   --amber: #d97706;
   --amber-dim: rgba(217,119,6,0.1);
   --red: #dc2626;
   --red-dim: rgba(220,38,38,0.1);
-  --purple: #8b5cf6;
-  --purple-dim: rgba(139,92,246,0.12);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.12);
   --radius: 6px;
   --radius-lg: 10px;
 }
@@ -32,18 +32,18 @@ html, body, #root {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(109,40,217,0.2); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.25); border-radius: 2px; }
 
 input, textarea, select {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   background: var(--bg-input);
   border: 1px solid var(--border);
   color: var(--text);
@@ -62,5 +62,5 @@ button {
   border: none;
   background: none;
   color: var(--text);
-  font-size: 13px;
+  font-size: 14px;
 }

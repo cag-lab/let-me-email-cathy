@@ -3,7 +3,7 @@ import { azureChat } from '../utils/azureApi.js'
 import { buildDataContext } from '../utils/parseFiles.js'
 
 const TYPE_COLORS = {
-  numeric: { bg: 'rgba(124,58,237,0.1)', color: '#7c3aed', border: 'rgba(124,58,237,0.25)' },
+  numeric: { bg: 'rgba(139,92,246,0.1)', color: '#8b5cf6', border: 'rgba(139,92,246,0.25)' },
   categorical: { bg: 'rgba(139,92,246,0.1)', color: '#8b5cf6', border: 'rgba(139,92,246,0.25)' },
   text: { bg: 'rgba(217,119,6,0.1)', color: '#d97706', border: 'rgba(217,119,6,0.2)' },
 }
@@ -11,7 +11,7 @@ const TYPE_COLORS = {
 function Badge({ type }) {
   const c = TYPE_COLORS[type] || TYPE_COLORS.text
   return (
-    <span style={{ fontSize: '10px', padding: '2px 7px', borderRadius: '4px', fontWeight: 500, fontFamily: 'IBM Plex Mono, monospace', background: c.bg, color: c.color, border: `1px solid ${c.border}` }}>
+    <span style={{ fontSize: '16px', padding: '2px 7px', borderRadius: '4px', fontWeight: 500, fontFamily: 'IBM Plex Mono, monospace', background: c.bg, color: c.color, border: `1px solid ${c.border}` }}>
       {type}
     </span>
   )
@@ -23,22 +23,22 @@ function VarCard({ v, onClick, selected }) {
       onClick={onClick}
       style={{
         padding: '14px 16px', borderRadius: '8px', cursor: 'pointer',
-        border: `1px solid ${selected ? 'rgba(124,58,237,0.4)' : 'rgba(109,40,217,0.12)'}`,
-        background: selected ? 'rgba(124,58,237,0.08)' : '#fff',
+        border: `1px solid ${selected ? 'rgba(139,92,246,0.4)' : 'rgba(139,92,246,0.12)'}`,
+        background: selected ? 'rgba(139,92,246,0.08)' : '#fff',
         transition: 'border-color 0.15s, background 0.15s',
-        boxShadow: selected ? 'none' : '0 1px 3px rgba(109,40,217,0.06)'
+        boxShadow: selected ? 'none' : '0 1px 3px rgba(139,92,246,0.06)'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-        <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '12px', fontWeight: 500, color: '#1e1b4b' }}>{v.name}</span>
+        <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', fontWeight: 500, color: '#2d2060' }}>{v.name}</span>
         <Badge type={v.type} />
       </div>
-      <div style={{ fontSize: '12px', color: '#5b5280', lineHeight: 1.5 }}>{v.description || '—'}</div>
+      <div style={{ fontSize: '16px', color: '#6d648f', lineHeight: 1.5 }}>{v.description || '—'}</div>
       {v.stats && (
         <div style={{ marginTop: '8px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {Object.entries(v.stats).map(([k, val]) => (
-            <span key={k} style={{ fontSize: '10px', color: '#9590b5', fontFamily: 'IBM Plex Mono, monospace' }}>
-              {k}: <span style={{ color: '#5b5280' }}>{val}</span>
+            <span key={k} style={{ fontSize: '16px', color: '#a89fc0', fontFamily: 'IBM Plex Mono, monospace' }}>
+              {k}: <span style={{ color: '#6d648f' }}>{val}</span>
             </span>
           ))}
         </div>
@@ -67,7 +67,7 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
     try {
       const ctx = buildDataContext(dataRows, variables, papers)
       const text = await azureChat([
-        { role: 'system', content: `You are a data analyst. Given the dataset context, provide a concise (3-5 sentence) analytical summary of the variable "${v.name}". Cover: what it measures, its distribution or categories, any notable patterns, and how it's used in the example papers if present. Be specific and quantitative where possible.` },
+        { role: 'system', content: `You are a data analyst. Given the dataset context, provide a concise (3-5 sentence) analytical summary of the variable "${v.name}". IMPORTANT: This is a patient-day dataset. Variables marked [PATIENT-LEVEL] have one value per patient — always use the pre-computed stats (which are already deduplicated by anonymized_id) for counts and distributions, not the raw row count. Variables marked [VISIT-LEVEL] vary per day. Cover: what the variable measures, its distribution or categories using the pre-computed stats, any notable patterns, and how it's used in the example papers if present. Be specific and quantitative.` },
         { role: 'user', content: ctx }
       ], settings)
       setInsight(text)
@@ -83,7 +83,7 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       {/* Toolbar */}
-      <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(109,40,217,0.1)', display: 'flex', gap: '10px', alignItems: 'center', flexShrink: 0 }}>
+      <div style={{ padding: '16px 20px', borderBottom: '1px solid rgba(139,92,246,0.1)', display: 'flex', gap: '10px', alignItems: 'center', flexShrink: 0 }}>
         <input
           style={{ flex: 1, padding: '8px 12px', borderRadius: '6px' }}
           placeholder="Search variables…"
@@ -92,10 +92,10 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
         />
         {['all', 'numeric', 'categorical', 'text'].map(t => (
           <button key={t} onClick={() => setFilter(t)} style={{
-            padding: '6px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: 500,
-            background: filter === t ? 'rgba(124,58,237,0.12)' : 'none',
-            color: filter === t ? '#7c3aed' : '#5b5280',
-            border: `1px solid ${filter === t ? 'rgba(124,58,237,0.3)' : 'rgba(109,40,217,0.12)'}`,
+            padding: '6px 12px', borderRadius: '6px', fontSize: '16px', fontWeight: 500,
+            background: filter === t ? 'rgba(139,92,246,0.12)' : 'none',
+            color: filter === t ? '#8b5cf6' : '#6d648f',
+            border: `1px solid ${filter === t ? 'rgba(139,92,246,0.3)' : 'rgba(139,92,246,0.12)'}`,
           }}>
             {t} <span style={{ opacity: 0.6 }}>({counts[t]})</span>
           </button>
@@ -106,7 +106,7 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
         <div style={{ flex: 1, overflow: 'auto', padding: '16px 20px' }}>
           {filtered.length === 0 ? (
-            <div style={{ color: '#9590b5', fontSize: '13px', paddingTop: '40px', textAlign: 'center' }}>No variables match</div>
+            <div style={{ color: '#a89fc0', fontSize: '16px', paddingTop: '40px', textAlign: 'center' }}>No variables match</div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '10px' }}>
               {filtered.map(v => (
@@ -117,12 +117,12 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
         </div>
 
         {selected && (
-          <div style={{ width: '300px', borderLeft: '1px solid rgba(109,40,217,0.1)', padding: '20px', overflow: 'auto', flexShrink: 0, background: '#ede8ff' }}>
-            <div style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', color: '#7c3aed', marginBottom: '12px' }}>{selected}</div>
+          <div style={{ width: '300px', borderLeft: '1px solid rgba(139,92,246,0.1)', padding: '20px', overflow: 'auto', flexShrink: 0, background: '#f0ebff' }}>
+            <div style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', color: '#8b5cf6', marginBottom: '12px' }}>{selected}</div>
             {loading ? (
-              <div style={{ color: '#9590b5', fontSize: '13px' }}>Generating insight…</div>
+              <div style={{ color: '#a89fc0', fontSize: '16px' }}>Generating insight…</div>
             ) : (
-              <div style={{ fontSize: '13px', color: '#5b5280', lineHeight: 1.8 }}>{insight}</div>
+              <div style={{ fontSize: '16px', color: '#6d648f', lineHeight: 1.8 }}>{insight}</div>
             )}
           </div>
         )}

@@ -103,11 +103,12 @@ export function buildDataContext(dataRows, variables, papers) {
   const idCol = Object.keys(dataRows[0] || {}).find(k => /anonymized_id/i.test(k))
   const patientCount = idCol ? new Set(dataRows.map(r => r[idCol])).size : null
   const sampleRows = dataRows.slice(0, 10)
-  const varSummary = variables.map(v =>
-    `${v.name} [${v.type}]: ${v.description || 'no description'}${
-      v.stats ? ' | stats: ' + Object.entries(v.stats).map(([k,vv]) => `${k}=${vv}`).join(', ') : ''
-    }`
-  ).join('\n')
+  const varSummary = variables.map(v => {
+    const patientLevel = idCol && isPatientLevel(dataRows, v.name)
+    const statsStr = v.stats ? ' | stats (patient-level): ' + Object.entries(v.stats).map(([k,vv]) => `${k}=${vv}`).join(', ') : ''
+    const levelNote = patientLevel ? ' [PATIENT-LEVEL: one value per patient, stats already deduplicated by anonymized_id]' : ' [VISIT-LEVEL: varies per patient-day]'
+    return `${v.name} [${v.type}]${levelNote}: ${v.description || 'no description'}${statsStr}`
+  }).join('\n')
 
   const paperContext = papers.length
     ? '\n\nExample papers context (excerpts):\n' + papers.map((p, i) =>
