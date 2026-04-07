@@ -1,0 +1,98 @@
+# Dataset Explorer
+
+A local React app for exploring a CSV dataset using Azure OpenAI. Supports variable exploration, natural language Q&A, code generation (Python/R), and paper-grounded research idea generation.
+
+---
+
+## Setup
+
+### Prerequisites
+- Node.js 18+
+- An Azure OpenAI resource with a deployed model (GPT-4o recommended)
+
+### Install and run
+
+```bash
+cd dataset-explorer
+npm install
+npm run dev
+```
+
+This starts two servers:
+- **Frontend** at http://localhost:5173
+- **Backend API** at http://localhost:3001
+
+Open http://localhost:5173 in your browser.
+
+---
+
+## Using the app
+
+### 1. Configure Azure OpenAI
+Click **"configure azure"** in the bottom-left sidebar. You'll need:
+
+| Field | Where to find it |
+|---|---|
+| Endpoint URL | Azure Portal → Your OpenAI resource → Keys and Endpoint |
+| API key | Same page, Key 1 or Key 2 |
+| Deployment name | Azure AI Studio → Deployments |
+| API version | Leave as default unless your deployment requires otherwise |
+
+Click **"test connection"** to verify, then **"save settings"**.
+
+### 2. Load your data
+In the sidebar:
+- **Dataset CSV** — your raw data file
+- **Data dictionary CSV** — must have at least two columns: one for variable name, one for description. Column headers can be anything containing "name"/"variable" and "desc"/"label" respectively. Example:
+  ```
+  variable_name,description
+  age,Age of respondent in years
+  income_cat,Household income bracket (7 levels)
+  ```
+
+Column types (numeric / categorical / text) are inferred automatically from the data.
+
+### 3. Load example papers (optional)
+Click **"+ add paper (PDF)"** in the sidebar. Up to ~8,000 characters per PDF are extracted and sent as context. Add as many papers as relevant.
+
+### 4. Use the modes
+- **Variable explorer** — browse all variables, click any to get an AI-generated insight
+- **Ask a question** — chat interface grounded in your dataset
+- **Generate code** — get Python or R code using your actual column names
+- **Research ideas** — generates 6 research questions drawing on your dataset and papers
+
+---
+
+## Security notes
+
+- Your API key is stored only in browser memory (not localStorage, not disk). It is cleared when you close the tab.
+- All Azure API calls are proxied through the local Express server at port 3001 — the key never leaves your machine.
+- Your CSV data is never uploaded anywhere; it is processed entirely in-browser and in the local server.
+- PDF text is extracted server-side (locally) via `pdf-parse`.
+
+---
+
+## File structure
+
+```
+dataset-explorer/
+├── server/
+│   └── index.js          # Express proxy + PDF parser
+├── src/
+│   ├── components/
+│   │   └── SettingsPanel.jsx
+│   ├── modes/
+│   │   ├── VariableExplorer.jsx
+│   │   ├── AskQuestion.jsx
+│   │   ├── GenerateCode.jsx
+│   │   └── ResearchIdeas.jsx
+│   ├── utils/
+│   │   ├── azureApi.js
+│   │   └── parseFiles.js
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── vite.config.js
+└── package.json
+```
