@@ -12,26 +12,26 @@ const s = {
     boxShadow: '0 8px 32px rgba(139,92,246,0.12)'
   },
   header: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px' },
-  title: { fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', fontWeight: 500, color: '#2d2060' },
+  title: { fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', fontWeight: 500, color: '#1a1040' },
   badge: {
-    fontSize: '16px', padding: '3px 8px', borderRadius: '4px', fontWeight: 500,
+    fontSize: '13px', padding: '3px 8px', borderRadius: '4px', fontWeight: 500,
     background: 'rgba(139,92,246,0.1)', color: '#8b5cf6', border: '1px solid rgba(139,92,246,0.25)',
     fontFamily: 'IBM Plex Mono, monospace'
   },
   group: { marginBottom: '18px' },
-  label: { display: 'block', fontSize: '16px', fontWeight: 500, color: '#6d648f', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.06em' },
-  input: { width: '100%', padding: '9px 12px', borderRadius: '6px', fontSize: '16px', fontFamily: 'IBM Plex Mono, monospace' },
-  hint: { fontSize: '16px', color: '#a89fc0', marginTop: '5px' },
+  label: { display: 'block', fontSize: '13px', fontWeight: 500, color: '#3d3868', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.06em' },
+  input: { width: '100%', padding: '9px 12px', borderRadius: '6px', fontSize: '13px', fontFamily: 'IBM Plex Mono, monospace' },
+  hint: { fontSize: '13px', color: '#6e68a0', marginTop: '5px' },
   divider: { height: '1px', background: 'rgba(139,92,246,0.1)', margin: '20px 0' },
   row: { display: 'flex', gap: '10px' },
   actions: { display: 'flex', gap: '10px', marginTop: '24px', justifyContent: 'flex-end' },
   btnSave: {
-    padding: '9px 20px', borderRadius: '6px', fontSize: '16px', fontWeight: 500,
+    padding: '9px 20px', borderRadius: '6px', fontSize: '13px', fontWeight: 500,
     background: '#8b5cf6', color: '#fff', border: 'none', cursor: 'pointer'
   },
   btnCancel: {
-    padding: '9px 16px', borderRadius: '6px', fontSize: '16px',
-    background: 'none', color: '#6d648f', border: '1px solid rgba(139,92,246,0.18)', cursor: 'pointer'
+    padding: '9px 16px', borderRadius: '6px', fontSize: '13px',
+    background: 'none', color: '#3d3868', border: '1px solid rgba(139,92,246,0.18)', cursor: 'pointer'
   },
   statusRow: {
     display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 12px',
@@ -39,7 +39,7 @@ const s = {
     marginTop: '16px'
   },
   dot: { width: '7px', height: '7px', borderRadius: '50%', background: '#059669', flexShrink: 0 },
-  statusText: { fontSize: '16px', color: '#059669', fontFamily: 'IBM Plex Mono, monospace' }
+  statusText: { fontSize: '13px', color: '#059669', fontFamily: 'IBM Plex Mono, monospace' }
 }
 
 export default function SettingsPanel({ settings, onSave, onClose }) {
@@ -111,7 +111,7 @@ export default function SettingsPanel({ settings, onSave, onClose }) {
             />
             <button
               onClick={() => setShowKey(v => !v)}
-              style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', fontSize: '16px', color: '#a89fc0', background: 'none', border: 'none', cursor: 'pointer' }}
+              style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', fontSize: '13px', color: '#6e68a0', background: 'none', border: 'none', cursor: 'pointer' }}
             >{showKey ? 'hide' : 'show'}</button>
           </div>
           <div style={s.hint}>Key 1 or Key 2 from your Azure OpenAI resource → Keys and Endpoint</div>

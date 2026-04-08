@@ -8,7 +8,7 @@ function renderMarkdown(text) {
     if (part.startsWith('**') && part.endsWith('**'))
       return <strong key={i}>{part.slice(2, -2)}</strong>
     if (part.startsWith('`') && part.endsWith('`'))
-      return <code key={i} style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', background: 'rgba(139,92,246,0.1)', padding: '1px 5px', borderRadius: '3px' }}>{part.slice(1, -1)}</code>
+      return <code key={i} style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', background: 'rgba(139,92,246,0.1)', padding: '1px 5px', borderRadius: '3px' }}>{part.slice(1, -1)}</code>
     return part
   })
 }
@@ -52,12 +52,12 @@ export default function AskQuestion({ variables, dataRows, papers, settings }) {
       <div style={{ flex: 1, overflow: 'auto', padding: '20px' }}>
         {messages.length === 0 ? (
           <div style={{ paddingTop: '20px' }}>
-            <div style={{ color: '#a89fc0', fontSize: '16px', marginBottom: '20px' }}>Ask anything about your dataset. Try:</div>
+            <div style={{ color: '#6e68a0', fontSize: '13px', marginBottom: '20px' }}>Ask anything about your dataset. Try:</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {STARTERS.map(s => (
                 <button key={s} onClick={() => { setInput(s); }} style={{
-                  textAlign: 'left', padding: '10px 14px', borderRadius: '8px', fontSize: '16px',
-                  border: '1px solid rgba(139,92,246,0.14)', color: '#6d648f',
+                  textAlign: 'left', padding: '10px 14px', borderRadius: '8px', fontSize: '13px',
+                  border: '1px solid rgba(139,92,246,0.14)', color: '#3d3868',
                   background: '#fff', cursor: 'pointer',
                   boxShadow: '0 1px 3px rgba(139,92,246,0.06)'
                 }}>
@@ -74,8 +74,8 @@ export default function AskQuestion({ variables, dataRows, papers, settings }) {
                   maxWidth: '80%', padding: '12px 16px', borderRadius: m.role === 'user' ? '12px 12px 4px 12px' : '12px 12px 12px 4px',
                   background: m.role === 'user' ? 'rgba(139,92,246,0.12)' : '#fff',
                   border: `1px solid ${m.role === 'user' ? 'rgba(139,92,246,0.25)' : 'rgba(139,92,246,0.12)'}`,
-                  color: m.error ? '#dc2626' : '#2d2060',
-                  fontSize: '16px', lineHeight: 1.7,
+                  color: m.error ? '#dc2626' : '#1a1040',
+                  fontSize: '13px', lineHeight: 1.7,
                   whiteSpace: m.role === 'user' ? 'pre-wrap' : 'normal',
                   boxShadow: m.role === 'user' ? 'none' : '0 1px 3px rgba(139,92,246,0.06)'
                 }}>
@@ -86,7 +86,7 @@ export default function AskQuestion({ variables, dataRows, papers, settings }) {
             {loading && (
               <div style={{ display: 'flex' }}>
                 <div style={{ padding: '12px 16px', borderRadius: '12px 12px 12px 4px', background: '#fff', border: '1px solid rgba(139,92,246,0.12)' }}>
-                  <span style={{ color: '#a89fc0', fontSize: '16px' }}>thinking…</span>
+                  <span style={{ color: '#6e68a0', fontSize: '13px' }}>thinking…</span>
                 </div>
               </div>
             )}
@@ -104,7 +104,7 @@ export default function AskQuestion({ variables, dataRows, papers, settings }) {
           onKeyDown={e => e.key === 'Enter' && !e.shiftKey && send()}
         />
         <button onClick={send} disabled={!input.trim() || loading} style={{
-          padding: '10px 18px', borderRadius: '8px', fontWeight: 500, fontSize: '16px',
+          padding: '10px 18px', borderRadius: '8px', fontWeight: 500, fontSize: '13px',
           background: input.trim() && !loading ? '#8b5cf6' : 'rgba(139,92,246,0.15)',
           color: input.trim() && !loading ? '#fff' : '#8b5cf6',
           border: '1px solid rgba(139,92,246,0.3)', transition: 'all 0.15s'

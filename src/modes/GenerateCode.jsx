@@ -31,7 +31,7 @@ function Histogram({ rows, column, color = '#8b5cf6' }) {
 
   return (
     <div>
-      <div style={{ fontSize: '16px', color: '#6d648f', marginBottom: '6px', fontFamily: 'IBM Plex Mono, monospace' }}>{column} — distribution (n={vals.length.toLocaleString()})</div>
+      <div style={{ fontSize: '13px', color: '#3d3868', marginBottom: '6px', fontFamily: 'IBM Plex Mono, monospace' }}>{column} — distribution (n={vals.length.toLocaleString()})</div>
       <svg width={W} height={H} style={{ display: 'block' }}>
         {counts.map((c, i) => {
           const bh = maxCount ? (c / maxCount) * plotH : 0
@@ -50,7 +50,7 @@ function Histogram({ rows, column, color = '#8b5cf6' }) {
           const x = padL + t * plotW
           return (
             <text key={i} x={x} y={H - 8} textAnchor="middle"
-              fontSize="9" fill="#a89fc0" fontFamily="IBM Plex Mono, monospace">{v}</text>
+              fontSize="9" fill="#6e68a0" fontFamily="IBM Plex Mono, monospace">{v}</text>
           )
         })}
         <line x1={padL} y1={padT + plotH} x2={W - padR} y2={padT + plotH} stroke="rgba(139,92,246,0.15)" />
@@ -74,7 +74,7 @@ function BarChart({ rows, column, color = '#8b5cf6', maxBars = 15 }) {
 
   return (
     <div>
-      <div style={{ fontSize: '16px', color: '#6d648f', marginBottom: '6px', fontFamily: 'IBM Plex Mono, monospace' }}>{column} — top {sorted.length} categories</div>
+      <div style={{ fontSize: '13px', color: '#3d3868', marginBottom: '6px', fontFamily: 'IBM Plex Mono, monospace' }}>{column} — top {sorted.length} categories</div>
       <svg width={W} height={H} style={{ display: 'block' }}>
         {sorted.map(([label, count], i) => {
           const y = padT + i * (barH + gap)
@@ -82,12 +82,12 @@ function BarChart({ rows, column, color = '#8b5cf6', maxBars = 15 }) {
           return (
             <g key={i}>
               <text x={padL - 6} y={y + barH / 2 + 4} textAnchor="end"
-                fontSize="10" fill="#6d648f" fontFamily="IBM Plex Mono, monospace">
+                fontSize="10" fill="#3d3868" fontFamily="IBM Plex Mono, monospace">
                 {String(label).length > 14 ? String(label).slice(0, 13) + '…' : label}
               </text>
               <rect x={padL} y={y} width={bw} height={barH} fill={color} opacity={0.75} rx={2} />
               <text x={padL + bw + 5} y={y + barH / 2 + 4}
-                fontSize="10" fill="#a89fc0" fontFamily="IBM Plex Mono, monospace">{count.toLocaleString()}</text>
+                fontSize="10" fill="#6e68a0" fontFamily="IBM Plex Mono, monospace">{count.toLocaleString()}</text>
             </g>
           )
         })}
@@ -112,7 +112,7 @@ function ScatterPlot({ rows, xCol, yCol, color = '#8b5cf6' }) {
 
   return (
     <div>
-      <div style={{ fontSize: '16px', color: '#6d648f', marginBottom: '6px', fontFamily: 'IBM Plex Mono, monospace' }}>{xCol} vs {yCol} (n={sample.length.toLocaleString()})</div>
+      <div style={{ fontSize: '13px', color: '#3d3868', marginBottom: '6px', fontFamily: 'IBM Plex Mono, monospace' }}>{xCol} vs {yCol} (n={sample.length.toLocaleString()})</div>
       <svg width={W} height={H} style={{ display: 'block' }}>
         {sample.map((p, i) => (
           <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={2} fill={color} opacity={0.35} />
@@ -121,7 +121,7 @@ function ScatterPlot({ rows, xCol, yCol, color = '#8b5cf6' }) {
         <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="rgba(139,92,246,0.15)" />
         {[minX, maxX].map((v, i) => (
           <text key={i} x={i === 0 ? padL : W - padR} y={H - 8} textAnchor={i === 0 ? 'start' : 'end'}
-            fontSize="9" fill="#a89fc0" fontFamily="IBM Plex Mono, monospace">{v.toFixed(1)}</text>
+            fontSize="9" fill="#6e68a0" fontFamily="IBM Plex Mono, monospace">{v.toFixed(1)}</text>
         ))}
       </svg>
     </div>
@@ -167,7 +167,7 @@ function ChartPreview({ preview, dataRows, variables }) {
 
   return (
     <div style={{ borderRadius: '8px', border: '1px solid rgba(139,92,246,0.14)', background: '#fff', padding: '16px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      <div style={{ fontSize: '16px', fontWeight: 600, color: '#8b5cf6', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Preview</div>
+      <div style={{ fontSize: '13px', fontWeight: 600, color: '#8b5cf6', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Preview</div>
       {charts}
     </div>
   )
@@ -229,9 +229,9 @@ Dataset context:\n\n${ctx}` },
         <div style={{ display: 'flex', gap: '4px', background: 'rgba(139,92,246,0.08)', borderRadius: '6px', padding: '3px' }}>
           {['python', 'r'].map(l => (
             <button key={l} onClick={() => setLang(l)} style={{
-              padding: '5px 12px', borderRadius: '4px', fontSize: '16px', fontWeight: 500,
+              padding: '5px 12px', borderRadius: '4px', fontSize: '13px', fontWeight: 500,
               background: lang === l ? '#fff' : 'none',
-              color: lang === l ? '#2d2060' : '#6d648f',
+              color: lang === l ? '#1a1040' : '#3d3868',
               border: lang === l ? '1px solid rgba(139,92,246,0.15)' : '1px solid transparent',
               fontFamily: 'IBM Plex Mono, monospace',
               boxShadow: lang === l ? '0 1px 3px rgba(139,92,246,0.08)' : 'none'
@@ -246,7 +246,7 @@ Dataset context:\n\n${ctx}` },
           onKeyDown={e => e.key === 'Enter' && generate()}
         />
         <button onClick={() => generate()} disabled={!input.trim() || loading} style={{
-          padding: '8px 16px', borderRadius: '6px', fontSize: '16px', fontWeight: 500,
+          padding: '8px 16px', borderRadius: '6px', fontSize: '13px', fontWeight: 500,
           background: '#8b5cf6', color: '#fff', border: 'none', opacity: loading ? 0.5 : 1
         }}>{loading ? 'generating…' : 'generate'}</button>
       </div>
@@ -255,8 +255,8 @@ Dataset context:\n\n${ctx}` },
       <div style={{ padding: '12px 20px', borderBottom: '1px solid rgba(139,92,246,0.1)', display: 'flex', gap: '8px', flexWrap: 'wrap', flexShrink: 0 }}>
         {TEMPLATES.map(t => (
           <button key={t.label} onClick={() => generate(t.prompt)} style={{
-            padding: '5px 11px', borderRadius: '5px', fontSize: '16px', fontWeight: 500,
-            border: '1px solid rgba(139,92,246,0.14)', color: '#6d648f', background: '#fff',
+            padding: '5px 11px', borderRadius: '5px', fontSize: '13px', fontWeight: 500,
+            border: '1px solid rgba(139,92,246,0.14)', color: '#3d3868', background: '#fff',
             boxShadow: '0 1px 2px rgba(139,92,246,0.06)'
           }}>{t.label}</button>
         ))}
@@ -264,7 +264,7 @@ Dataset context:\n\n${ctx}` },
 
       <div style={{ flex: 1, overflow: 'auto', padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {explanation && (
-          <div style={{ padding: '12px 16px', borderRadius: '8px', background: 'rgba(5,150,105,0.07)', border: '1px solid rgba(5,150,105,0.15)', fontSize: '16px', color: '#6d648f', lineHeight: 1.7 }}>
+          <div style={{ padding: '12px 16px', borderRadius: '8px', background: 'rgba(5,150,105,0.07)', border: '1px solid rgba(5,150,105,0.15)', fontSize: '13px', color: '#3d3868', lineHeight: 1.7 }}>
             {explanation}
           </div>
         )}
@@ -275,27 +275,27 @@ Dataset context:\n\n${ctx}` },
           <div style={{ position: 'relative' }}>
             <div style={{ position: 'absolute', top: '12px', right: '14px', zIndex: 1 }}>
               <button onClick={copy} style={{
-                padding: '5px 12px', borderRadius: '5px', fontSize: '16px',
+                padding: '5px 12px', borderRadius: '5px', fontSize: '13px',
                 background: copied ? 'rgba(5,150,105,0.12)' : 'rgba(139,92,246,0.08)',
-                color: copied ? '#059669' : '#6d648f',
+                color: copied ? '#059669' : '#3d3868',
                 border: `1px solid ${copied ? 'rgba(5,150,105,0.25)' : 'rgba(139,92,246,0.15)'}`,
                 fontFamily: 'IBM Plex Mono, monospace'
               }}>{copied ? 'copied!' : 'copy'}</button>
             </div>
             <pre style={{
               background: '#f0ebff', border: '1px solid rgba(139,92,246,0.14)', borderRadius: '8px',
-              padding: '16px', overflow: 'auto', fontSize: '16px', lineHeight: 1.8,
-              fontFamily: 'IBM Plex Mono, monospace', color: '#2d2060', margin: 0, minHeight: '200px'
+              padding: '16px', overflow: 'auto', fontSize: '13px', lineHeight: 1.8,
+              fontFamily: 'IBM Plex Mono, monospace', color: '#1a1040', margin: 0, minHeight: '200px'
             }}><code>{code}</code></pre>
           </div>
         ) : !loading && (
-          <div style={{ color: '#a89fc0', fontSize: '16px', paddingTop: '20px' }}>
+          <div style={{ color: '#6e68a0', fontSize: '13px', paddingTop: '20px' }}>
             Use a template above or describe what you'd like to analyse
           </div>
         )}
 
         {loading && (
-          <div style={{ color: '#a89fc0', fontSize: '16px', paddingTop: '20px' }}>Generating {lang} code…</div>
+          <div style={{ color: '#6e68a0', fontSize: '13px', paddingTop: '20px' }}>Generating {lang} code…</div>
         )}
       </div>
     </div>

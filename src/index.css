@@ -9,9 +9,9 @@
   --bg-input: #fdfbff;
   --border: rgba(139,92,246,0.15);
   --border-active: rgba(139,92,246,0.4);
-  --text: #2d2060;
-  --text-muted: #6d648f;
-  --text-dim: #a89fc0;
+  --text: #1a1040;
+  --text-muted: #3d3868;
+  --text-dim: #6e68a0;
   --accent: #8b5cf6;
   --accent-dim: rgba(139,92,246,0.12);
   --accent-border: rgba(139,92,246,0.4);
@@ -32,7 +32,7 @@ html, body, #root {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -43,7 +43,7 @@ html, body, #root {
 
 input, textarea, select {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13px;
   background: var(--bg-input);
   border: 1px solid var(--border);
   color: var(--text);
@@ -62,5 +62,5 @@ button {
   border: none;
   background: none;
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
 }

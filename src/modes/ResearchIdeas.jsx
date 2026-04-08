@@ -38,24 +38,24 @@ export default function ResearchIdeas({ variables, dataRows, papers, settings })
           onChange={e => setFocus(e.target.value)}
         />
         <button onClick={generate} disabled={loading} style={{
-          padding: '8px 18px', borderRadius: '6px', fontSize: '16px', fontWeight: 500,
+          padding: '8px 18px', borderRadius: '6px', fontSize: '13px', fontWeight: 500,
           background: '#8b5cf6', color: '#fff', border: 'none', opacity: loading ? 0.5 : 1
         }}>{loading ? 'generating…' : papers.length ? `generate (${papers.length} paper${papers.length > 1 ? 's' : ''} loaded)` : 'generate ideas'}</button>
       </div>
 
       {papers.length === 0 && (
         <div style={{ padding: '10px 20px', background: 'rgba(217,119,6,0.06)', borderBottom: '1px solid rgba(217,119,6,0.15)' }}>
-          <span style={{ fontSize: '16px', color: '#d97706' }}>↑ Upload example papers in the sidebar for richer, paper-grounded research ideas</span>
+          <span style={{ fontSize: '13px', color: '#d97706' }}>↑ Upload example papers in the sidebar for richer, paper-grounded research ideas</span>
         </div>
       )}
 
       <div style={{ flex: 1, overflow: 'auto', padding: '20px' }}>
         {ideas.length === 0 && !loading && (
-          <div style={{ color: '#a89fc0', fontSize: '16px', paddingTop: '20px' }}>
+          <div style={{ color: '#6e68a0', fontSize: '13px', paddingTop: '20px' }}>
             Click "generate ideas" to surface research questions grounded in your dataset and papers
           </div>
         )}
-        {loading && <div style={{ color: '#a89fc0', fontSize: '16px', paddingTop: '20px' }}>Analysing dataset and papers…</div>}
+        {loading && <div style={{ color: '#6e68a0', fontSize: '13px', paddingTop: '20px' }}>Analysing dataset and papers…</div>}
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {ideas.map((idea, i) => (
@@ -69,12 +69,12 @@ export default function ResearchIdeas({ variables, dataRows, papers, settings })
               }}
             >
               <div style={{ padding: '14px 16px', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', color: COLORS[i % COLORS.length], flexShrink: 0, marginTop: '2px' }}>Q{i + 1}</span>
+                <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', color: COLORS[i % COLORS.length], flexShrink: 0, marginTop: '2px' }}>Q{i + 1}</span>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '16px', fontWeight: 500, color: '#2d2060', marginBottom: '4px' }}>{idea.title}</div>
-                  <div style={{ fontSize: '16px', color: '#6d648f', lineHeight: 1.6 }}>{idea.question}</div>
+                  <div style={{ fontSize: '13px', fontWeight: 500, color: '#1a1040', marginBottom: '4px' }}>{idea.title}</div>
+                  <div style={{ fontSize: '13px', color: '#3d3868', lineHeight: 1.6 }}>{idea.question}</div>
                 </div>
-                <span style={{ color: '#a89fc0', fontSize: '16px', flexShrink: 0 }}>{expanded === i ? '▲' : '▼'}</span>
+                <span style={{ color: '#6e68a0', fontSize: '13px', flexShrink: 0 }}>{expanded === i ? '▲' : '▼'}</span>
               </div>
 
               {expanded === i && (
@@ -82,12 +82,12 @@ export default function ResearchIdeas({ variables, dataRows, papers, settings })
                   {idea.variables?.length > 0 && (
                     <div style={{ marginTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                       {idea.variables.map(v => (
-                        <span key={v} style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', padding: '2px 7px', borderRadius: '4px', background: 'rgba(139,92,246,0.1)', color: '#8b5cf6', border: '1px solid rgba(139,92,246,0.2)' }}>{v}</span>
+                        <span key={v} style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', padding: '2px 7px', borderRadius: '4px', background: 'rgba(139,92,246,0.1)', color: '#8b5cf6', border: '1px solid rgba(139,92,246,0.2)' }}>{v}</span>
                       ))}
                     </div>
                   )}
-                  {idea.rationale && <div style={{ marginTop: '10px', fontSize: '16px', color: '#6d648f', lineHeight: 1.7 }}><span style={{ color: '#a89fc0' }}>Rationale: </span>{idea.rationale}</div>}
-                  {idea.method && <div style={{ marginTop: '8px', fontSize: '16px', color: '#6d648f', lineHeight: 1.7 }}><span style={{ color: '#a89fc0' }}>Method: </span>{idea.method}</div>}
+                  {idea.rationale && <div style={{ marginTop: '10px', fontSize: '13px', color: '#3d3868', lineHeight: 1.7 }}><span style={{ color: '#6e68a0' }}>Rationale: </span>{idea.rationale}</div>}
+                  {idea.method && <div style={{ marginTop: '8px', fontSize: '13px', color: '#3d3868', lineHeight: 1.7 }}><span style={{ color: '#6e68a0' }}>Method: </span>{idea.method}</div>}
                 </div>
               )}
             </div>

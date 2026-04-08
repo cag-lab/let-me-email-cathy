@@ -11,7 +11,7 @@ const TYPE_COLORS = {
 function Badge({ type }) {
   const c = TYPE_COLORS[type] || TYPE_COLORS.text
   return (
-    <span style={{ fontSize: '16px', padding: '2px 7px', borderRadius: '4px', fontWeight: 500, fontFamily: 'IBM Plex Mono, monospace', background: c.bg, color: c.color, border: `1px solid ${c.border}` }}>
+    <span style={{ fontSize: '13px', padding: '2px 7px', borderRadius: '4px', fontWeight: 500, fontFamily: 'IBM Plex Mono, monospace', background: c.bg, color: c.color, border: `1px solid ${c.border}` }}>
       {type}
     </span>
   )
@@ -30,21 +30,32 @@ function VarCard({ v, onClick, selected }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-        <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', fontWeight: 500, color: '#2d2060' }}>{v.name}</span>
+        <span style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', fontWeight: 500, color: '#1a1040' }}>{v.name}</span>
         <Badge type={v.type} />
       </div>
-      <div style={{ fontSize: '16px', color: '#6d648f', lineHeight: 1.5 }}>{v.description || '—'}</div>
+      <div style={{ fontSize: '13px', color: '#3d3868', lineHeight: 1.5 }}>{v.description || '—'}</div>
       {v.stats && (
         <div style={{ marginTop: '8px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           {Object.entries(v.stats).map(([k, val]) => (
-            <span key={k} style={{ fontSize: '16px', color: '#a89fc0', fontFamily: 'IBM Plex Mono, monospace' }}>
-              {k}: <span style={{ color: '#6d648f' }}>{val}</span>
+            <span key={k} style={{ fontSize: '13px', color: '#6e68a0', fontFamily: 'IBM Plex Mono, monospace' }}>
+              {k}: <span style={{ color: '#3d3868' }}>{val}</span>
             </span>
           ))}
         </div>
       )}
     </div>
   )
+}
+
+function renderMarkdown(text) {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**'))
+      return <strong key={i}>{part.slice(2, -2)}</strong>
+    if (part.startsWith('`') && part.endsWith('`'))
+      return <code key={i} style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', background: 'rgba(139,92,246,0.1)', padding: '1px 5px', borderRadius: '3px' }}>{part.slice(1, -1)}</code>
+    return part
+  })
 }
 
 export default function VariableExplorer({ variables, dataRows, papers, settings }) {
@@ -92,9 +103,9 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
         />
         {['all', 'numeric', 'categorical', 'text'].map(t => (
           <button key={t} onClick={() => setFilter(t)} style={{
-            padding: '6px 12px', borderRadius: '6px', fontSize: '16px', fontWeight: 500,
+            padding: '6px 12px', borderRadius: '6px', fontSize: '13px', fontWeight: 500,
             background: filter === t ? 'rgba(139,92,246,0.12)' : 'none',
-            color: filter === t ? '#8b5cf6' : '#6d648f',
+            color: filter === t ? '#8b5cf6' : '#3d3868',
             border: `1px solid ${filter === t ? 'rgba(139,92,246,0.3)' : 'rgba(139,92,246,0.12)'}`,
           }}>
             {t} <span style={{ opacity: 0.6 }}>({counts[t]})</span>
@@ -106,7 +117,7 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
         <div style={{ flex: 1, overflow: 'auto', padding: '16px 20px' }}>
           {filtered.length === 0 ? (
-            <div style={{ color: '#a89fc0', fontSize: '16px', paddingTop: '40px', textAlign: 'center' }}>No variables match</div>
+            <div style={{ color: '#6e68a0', fontSize: '13px', paddingTop: '40px', textAlign: 'center' }}>No variables match</div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '10px' }}>
               {filtered.map(v => (
@@ -118,11 +129,11 @@ export default function VariableExplorer({ variables, dataRows, papers, settings
 
         {selected && (
           <div style={{ width: '300px', borderLeft: '1px solid rgba(139,92,246,0.1)', padding: '20px', overflow: 'auto', flexShrink: 0, background: '#f0ebff' }}>
-            <div style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '16px', color: '#8b5cf6', marginBottom: '12px' }}>{selected}</div>
+            <div style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', color: '#8b5cf6', marginBottom: '12px' }}>{selected}</div>
             {loading ? (
-              <div style={{ color: '#a89fc0', fontSize: '16px' }}>Generating insight…</div>
+              <div style={{ color: '#6e68a0', fontSize: '13px' }}>Generating insight…</div>
             ) : (
-              <div style={{ fontSize: '16px', color: '#6d648f', lineHeight: 1.8 }}>{insight}</div>
+              <div style={{ fontSize: '13px', color: '#3d3868', lineHeight: 1.8 }}>{renderMarkdown(insight)}</div>
             )}
           </div>
         )}
