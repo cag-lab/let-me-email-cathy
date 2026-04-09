@@ -297,6 +297,7 @@ Dataset context:\n\n${ctx}` },
         {loading && (
           <div style={{ color: '#6e68a0', fontSize: '13px', paddingTop: '20px' }}>Generating {lang} code…</div>
         )}
+
       </div>
     </div>
   )
