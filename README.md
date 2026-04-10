@@ -18,11 +18,7 @@ npm install
 npm run dev
 ```
 
-This starts two servers:
-- **Frontend** at http://localhost:5173
-- **Backend API** at http://localhost:3001
-
-Open http://localhost:5173 in your browser.
+Open the localhost address in your browser and start browsing!
 
 ---
 

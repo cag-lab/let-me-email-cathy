@@ -3,6 +3,7 @@ import SettingsPanel from './components/SettingsPanel.jsx'
 import VariableExplorer from './modes/VariableExplorer.jsx'
 import AskQuestion from './modes/AskQuestion.jsx'
 import GenerateCode from './modes/GenerateCode.jsx'
+import RunAnalysis from './modes/RunAnalysis.jsx'
 import ResearchIdeas from './modes/ResearchIdeas.jsx'
 import { parseCsv, inferTypes, computeStats } from './utils/parseFiles.js'
 import { parsePdfOnServer } from './utils/azureApi.js'
@@ -11,6 +12,7 @@ const MODES = [
   { id: 'variables', label: 'Variable explorer', icon: '▦' },
   { id: 'ask', label: 'Ask a question', icon: '◎' },
   { id: 'code', label: 'Generate code', icon: '</>' },
+  { id: 'analysis', label: 'Run analysis (beta)', icon: '⚡' },
   { id: 'research', label: 'Research ideas', icon: '✦' },
 ]
 
@@ -100,11 +102,13 @@ export default function App() {
 
   const [dataRows, setDataRows] = useState([])
   const [variables, setVariables] = useState([])
+  const [rawCsv, setRawCsv] = useState('')
 
   const handleDataLoad = ({ name, text }) => {
     const rows = parseCsv(text)
     const types = inferTypes(rows)
     setDataRows(rows)
+    setRawCsv(text)
     setDataFile({ name })
     buildVariables(rows, types, dictFile?.vars || [])
   }
@@ -153,7 +157,7 @@ export default function App() {
   const isConfigured = settings.azureEndpoint && settings.azureApiKey && settings.deploymentName
   const isReady = dataRows.length > 0
 
-  const modeProps = { variables, dataRows, papers, settings }
+  const modeProps = { variables, dataRows, rawCsv, papers, settings }
 
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
@@ -161,7 +165,7 @@ export default function App() {
       <div style={{ width: '220px', background: '#f0ebff', borderRight: '1px solid rgba(139,92,246,0.12)', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
         {/* Logo */}
         <div style={{ padding: '18px 16px 14px', borderBottom: '1px solid rgba(139,92,246,0.1)' }}>
-          <div style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', fontWeight: 500, color: '#1a1040', letterSpacing: '-0.02em' }}>dataset explorer</div>
+          <div style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '13px', fontWeight: 500, color: '#1a1040', letterSpacing: '-0.02em' }}>let me email Cathy: a dataset explorer</div>
           <div style={{ fontSize: '13px', color: '#6e68a0', marginTop: '2px' }}>azure openai · local</div>
         </div>
 
@@ -239,6 +243,7 @@ export default function App() {
             <>
               {mode === 'variables' && <VariableExplorer {...modeProps} />}
               {mode === 'ask' && <AskQuestion {...modeProps} />}
+              {mode === 'analysis' && <RunAnalysis {...modeProps} />}
               {mode === 'code' && <GenerateCode {...modeProps} />}
               {mode === 'research' && <ResearchIdeas {...modeProps} />}
             </>

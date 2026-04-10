@@ -17,3 +17,14 @@ export async function parsePdfOnServer(file) {
   if (!res.ok) throw new Error(data.error || 'PDF parse error')
   return data
 }
+
+export async function executeCode(code, csvData) {
+  const res = await fetch('/api/execute', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code, csvData })
+  })
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error || 'Execution error')
+  return data // { stdout, stderr, images }
+}

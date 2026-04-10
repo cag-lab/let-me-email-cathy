@@ -3,7 +3,9 @@ import cors from 'cors'
 import multer from 'multer'
 import fs from 'fs'
 import path from 'path'
+import os from 'os'
 import { fileURLToPath } from 'url'
+import { spawn } from 'child_process'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
@@ -51,6 +53,91 @@ app.post('/api/chat', async (req, res) => {
 })
 
 // ── Python code execution ──────────────────────────────────────────────────────
+app.post('/api/execute', async (req, res) => {
+  const { code, csvData } = req.body
+  if (!code) return res.status(400).json({ error: 'No code provided.' })
+
+  const ts = Date.now()
+  const csvPath = path.join(os.tmpdir(), `dataset_${ts}.csv`)
+  const scriptPath = path.join(os.tmpdir(), `script_${ts}.py`)
+  const plotPrefix = `plot_${ts}_`
+  const tmpDir = os.tmpdir()
+
+  // Inject a Python monkeypatch that intercepts ALL plt.savefig / plt.show calls
+  // and redirects them to uniquely-named temp files — no regex fragility
+  const header = `import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as _plt_mod
+import os as _os
+
+DATA_PATH = r"${csvPath}"
+_PLOT_DIR = r"${tmpDir}"
+_PLOT_PREFIX = "${plotPrefix}"
+_PLOT_COUNT = [0]
+
+_orig_savefig = _plt_mod.savefig
+def _patched_savefig(*args, **kwargs):
+    _path = _os.path.join(_PLOT_DIR, f"{_PLOT_PREFIX}{_PLOT_COUNT[0]}.png")
+    _PLOT_COUNT[0] += 1
+    _orig_savefig(_path, dpi=120, bbox_inches='tight')
+    _plt_mod.close('all')
+_plt_mod.savefig = _patched_savefig
+
+_orig_show = _plt_mod.show
+def _patched_show(*args, **kwargs):
+    _patched_savefig()
+_plt_mod.show = _patched_show
+
+`
+
+  let patched = code
+    // Override any LLM-defined DATA_PATH
+    .replace(/DATA_PATH\s*=\s*r?['"][^'"]*['"]/g, `DATA_PATH = r"${csvPath}"`)
+    // Always load CSV with low_memory=False
+    .replace(/pd\.read_csv\(DATA_PATH(?:,\s*low_memory\s*=\s*\w+)?\)/g, 'pd.read_csv(DATA_PATH, low_memory=False)')
+    .replace(/pd\.read_csv\(['"]([^'"]+)['"]\)/g, 'pd.read_csv(DATA_PATH, low_memory=False)')
+    .replace(/read_csv\(['"]([^'"]+)['"]\)/g, 'read_csv(DATA_PATH)')
+
+  const script = header + patched
+
+  try {
+    fs.writeFileSync(csvPath, csvData || '')
+    fs.writeFileSync(scriptPath, script)
+  } catch (e) {
+    return res.status(500).json({ error: 'Failed to write temp files: ' + e.message })
+  }
+
+  let stdout = '', stderr = ''
+
+  await new Promise((resolve) => {
+    const proc = spawn('python3', [scriptPath], { timeout: 30000 })
+    proc.stdout.on('data', d => { stdout += d.toString() })
+    proc.stderr.on('data', d => { stderr += d.toString() })
+    proc.on('close', resolve)
+    proc.on('error', (e) => { stderr += e.message; resolve() })
+  })
+
+  // Collect all plot images written by the monkeypatch
+  let images = []
+  try {
+    const files = fs.readdirSync(tmpDir)
+      .filter(f => f.startsWith(plotPrefix) && f.endsWith('.png'))
+      .sort()
+    for (const f of files) {
+      const p = path.join(tmpDir, f)
+      images.push('data:image/png;base64,' + fs.readFileSync(p).toString('base64'))
+      try { fs.unlinkSync(p) } catch {}
+    }
+  } catch {}
+
+  // Cleanup script and csv
+  for (const f of [csvPath, scriptPath]) {
+    try { fs.unlinkSync(f) } catch {}
+  }
+
+  res.json({ stdout: stdout.trim(), stderr: stderr.trim(), images })
+})
+
 // ── PDF text extraction ────────────────────────────────────────────────────────
 app.post('/api/parse-pdf', upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file uploaded.' })
@@ -70,5 +157,5 @@ app.post('/api/parse-pdf', upload.single('file'), async (req, res) => {
 // ── Health check ──────────────────────────────────────────────────────────────
 app.get('/api/health', (_, res) => res.json({ ok: true }))
 
-const PORT = 3001
+const PORT = 3002
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`))

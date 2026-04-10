@@ -3,3 +3,6 @@ dist/
 tmp/
 .env
 .DS_Store
+*.png
+missing_data_outputs/
+numeric_distributions/
