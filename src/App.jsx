@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react'
 import SettingsPanel from './components/SettingsPanel.jsx'
 import VariableExplorer from './modes/VariableExplorer.jsx'
+import PatientExplorer from './modes/PatientExplorer.jsx'
 import AskQuestion from './modes/AskQuestion.jsx'
 import GenerateCode from './modes/GenerateCode.jsx'
 import RunAnalysis from './modes/RunAnalysis.jsx'
@@ -10,6 +11,7 @@ import { parsePdfOnServer } from './utils/azureApi.js'
 
 const MODES = [
   { id: 'variables', label: 'Variable explorer', icon: '▦' },
+  { id: 'patient', label: 'Individual patient', icon: '⌁' },
   { id: 'ask', label: 'Ask a question', icon: '◎' },
   { id: 'code', label: 'Generate code', icon: '</>' },
   { id: 'analysis', label: 'Run analysis (beta)', icon: '⚡' },
@@ -242,6 +244,7 @@ export default function App() {
           ) : (
             <>
               {mode === 'variables' && <VariableExplorer {...modeProps} />}
+              {mode === 'patient' && <PatientExplorer {...modeProps} />}
               {mode === 'ask' && <AskQuestion {...modeProps} />}
               {mode === 'analysis' && <RunAnalysis {...modeProps} />}
               {mode === 'code' && <GenerateCode {...modeProps} />}

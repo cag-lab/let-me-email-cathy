@@ -20,6 +20,22 @@ npm run dev
 
 Open the localhost address in your browser and start browsing!
 
+### One-command startup
+
+From the project root, run:
+
+```bash
+./setup_and_open.sh
+```
+
+This script installs dependencies, starts the app, and opens the explorer in your browser automatically.
+
+If needed (first time only), make it executable:
+
+```bash
+chmod +x setup_and_open.sh
+```
+
 ---
 
 ## Using the app
@@ -53,6 +69,7 @@ Click **"+ add paper (PDF)"** in the sidebar. Up to ~8,000 characters per PDF ar
 
 ### 4. Use the modes
 - **Variable explorer** — browse all variables, click any to get an AI-generated insight
+- **Individual patient** — pick a patient ID and view a timeline of ICU days and BAL days; hover `BAL_done` to inspect BAL result details
 - **Ask a question** — chat interface grounded in your dataset
 - **Generate code** — get Python or R code using your actual column names
 - **Research ideas** — generates 6 research questions drawing on your dataset and papers
