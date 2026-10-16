@@ -64,8 +64,8 @@ In the sidebar:
 
 ### Quick demo files (included)
 If you want to try the app immediately, load these two synthetic example files from the repo:
-- `examples/synthetic_icu_demo_dataset.csv`
-- `examples/synthetic_icu_demo_data_dictionary.csv`
+- `examples/icu_synthetic_patient_days.csv`
+- `examples/data_dictionary.csv`
 
 These are fully synthetic ICU-style records for demonstration only (not real patient data).
 

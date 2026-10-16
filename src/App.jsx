@@ -161,8 +161,8 @@ export default function App() {
     setLoadingSynthetic(true)
     try {
       const [datasetRes, dictRes] = await Promise.all([
-        fetch('/examples/synthetic_icu_demo_dataset.csv'),
-        fetch('/examples/synthetic_icu_demo_data_dictionary.csv')
+        fetch('/examples/icu_synthetic_patient_days.csv'),
+        fetch('/examples/data_dictionary.csv')
       ])
 
       if (!datasetRes.ok || !dictRes.ok) {
@@ -176,8 +176,8 @@ export default function App() {
 
       setRawCsv(datasetText)
       setDataRows(rows)
-      setDataFile({ name: 'synthetic_icu_demo_dataset.csv' })
-      setDictFile({ name: 'synthetic_icu_demo_data_dictionary.csv', vars: dictRows })
+      setDataFile({ name: 'icu_synthetic_patient_days.csv' })
+      setDictFile({ name: 'data_dictionary.csv', vars: dictRows })
       buildVariables(rows, types, dictRows)
     } catch (err) {
       alert('Failed to load synthetic example: ' + err.message)
