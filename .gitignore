@@ -2,7 +2,16 @@ node_modules/
 dist/
 tmp/
 .env
+.env.*
+.Rhistory
+.claude/
 .DS_Store
+.vscode/
+.idea/
+*.log
+*.pid
+*.sqlite
+*.db
 *.png
 missing_data_outputs/
 numeric_distributions/
