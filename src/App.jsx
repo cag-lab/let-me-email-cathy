@@ -105,6 +105,7 @@ export default function App() {
   const [dataRows, setDataRows] = useState([])
   const [variables, setVariables] = useState([])
   const [rawCsv, setRawCsv] = useState('')
+  const [loadingSynthetic, setLoadingSynthetic] = useState(false)
 
   const handleDataLoad = ({ name, text }) => {
     const rows = parseCsv(text)
@@ -156,6 +157,34 @@ export default function App() {
     setVariables(vars)
   }
 
+  const loadSyntheticExample = useCallback(async () => {
+    setLoadingSynthetic(true)
+    try {
+      const [datasetRes, dictRes] = await Promise.all([
+        fetch('/examples/synthetic_icu_demo_dataset.csv'),
+        fetch('/examples/synthetic_icu_demo_data_dictionary.csv')
+      ])
+
+      if (!datasetRes.ok || !dictRes.ok) {
+        throw new Error('Could not load bundled example files')
+      }
+
+      const [datasetText, dictText] = await Promise.all([datasetRes.text(), dictRes.text()])
+      const rows = parseCsv(datasetText)
+      const dictRows = parseCsv(dictText)
+      const types = inferTypes(rows)
+
+      setRawCsv(datasetText)
+      setDataRows(rows)
+      setDataFile({ name: 'synthetic_icu_demo_dataset.csv' })
+      setDictFile({ name: 'synthetic_icu_demo_data_dictionary.csv', vars: dictRows })
+      buildVariables(rows, types, dictRows)
+    } catch (err) {
+      alert('Failed to load synthetic example: ' + err.message)
+    }
+    setLoadingSynthetic(false)
+  }, [])
+
   const isConfigured = settings.azureEndpoint && settings.azureApiKey && settings.deploymentName
   const isReady = dataRows.length > 0
 
@@ -194,6 +223,17 @@ export default function App() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '0 4px' }}>
             <FileDropZone label="Dataset CSV" accept=".csv" loaded={dataFile} onLoad={handleDataLoad} />
             <FileDropZone label="Data dictionary CSV" accept=".csv" loaded={dictFile} onLoad={handleDictLoad} />
+            <button
+              onClick={loadSyntheticExample}
+              disabled={loadingSynthetic}
+              style={{
+                width: '100%', padding: '7px 10px', borderRadius: '5px', fontSize: '13px',
+                border: '1px dashed rgba(139,92,246,0.2)', color: '#6e68a0',
+                background: 'none', cursor: loadingSynthetic ? 'default' : 'pointer'
+              }}
+            >
+              {loadingSynthetic ? 'loading synthetic example…' : 'load in synthetic example'}
+            </button>
           </div>
 
           <div style={{ fontSize: '13px', color: '#6e68a0', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 8px', marginTop: '16px', marginBottom: '8px' }}>Example papers</div>
